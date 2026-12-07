@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-06T08:26:29.857Z",
+  "generatedAt": "2026-12-07T09:17:48.955Z",
   "jobs": [
     {
-      "id": 13,
+      "id": 15,
       "externalId": "iitb:ircc/ext401/2026",
       "title": "Project Assistant",
       "company": "IIT Bombay",
@@ -27,11 +27,11 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-01T16:54:59.754Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
-      "id": 12,
+      "id": 14,
       "externalId": "iitb:ircc/ext428/2026",
       "title": "Project Research Scientist",
       "company": "IIT Bombay",
@@ -56,11 +56,11 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-02T22:17:35.226Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
-      "id": 11,
+      "id": 13,
       "externalId": "iitb:ircc/ext456/2026",
       "title": "Project Research Assistant",
       "company": "IIT Bombay",
@@ -85,11 +85,11 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-11-27T09:21:28.932Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
-      "id": 10,
+      "id": 12,
       "externalId": "iitb:ircc/ext452/2026",
       "title": "Project Research Assistant",
       "company": "IIT Bombay",
@@ -114,11 +114,11 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-11-27T09:21:28.932Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
-      "id": 9,
+      "id": 11,
       "externalId": "iitb:ircc/ext450/2026",
       "title": "Project Engineer",
       "company": "IIT Bombay",
@@ -143,11 +143,11 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-11-28T08:38:03.673Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
-      "id": 8,
+      "id": 10,
       "externalId": "iitb:ircc/ext453/2026",
       "title": "Administrative Assistant",
       "company": "IIT Bombay",
@@ -172,11 +172,11 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-11-30T09:20:02.093Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
-      "id": 7,
+      "id": 9,
       "externalId": "iitb:ircc/ext462/2026",
       "title": "Project Technical Assistant",
       "company": "IIT Bombay",
@@ -201,11 +201,11 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-11-30T09:20:02.093Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
-      "id": 6,
+      "id": 8,
       "externalId": "iitb:ircc/ext455/2026",
       "title": "Research Associate",
       "company": "IIT Bombay",
@@ -230,11 +230,11 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-11-30T09:20:02.093Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
-      "id": 5,
+      "id": 7,
       "externalId": "iitb:ircc/ext463/2026",
       "title": "Project Research Assistant",
       "company": "IIT Bombay",
@@ -259,11 +259,11 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-04T01:39:42.603Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
-      "id": 4,
+      "id": 6,
       "externalId": "iitb:ircc/ext469/2026",
       "title": "Project Research Engineer",
       "company": "IIT Bombay",
@@ -288,11 +288,11 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-05T08:40:41.999Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
-      "id": 3,
+      "id": 5,
       "externalId": "iitb:ircc/ext468/2026",
       "title": "Project Research Engineer",
       "company": "IIT Bombay",
@@ -317,11 +317,11 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-05T08:40:41.999Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
-      "id": 2,
+      "id": 4,
       "externalId": "iitb:ircc/ext467/2026",
       "title": "Project Research Engineer",
       "company": "IIT Bombay",
@@ -346,7 +346,65 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-05T08:40:41.999Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
+      "score": null
+    },
+    {
+      "id": 3,
+      "externalId": "iitb:ircc/ext461/2026",
+      "title": "Project Research Engineer",
+      "company": "IIT Bombay",
+      "location": "Mumbai",
+      "jobType": "Project Staff",
+      "ctc": null,
+      "stipend": null,
+      "eligibleBranches": [],
+      "eligibleDegrees": [],
+      "minCgpa": null,
+      "graduationYears": [],
+      "deadline": "22.12.2026",
+      "description": "Category: Project Staff\nReference code: IRCC/EXT461/2026\nApplications open: 07.12.2026\nLast date to apply: 22.12.2026",
+      "applyUrl": null,
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "rawText": "Project Research Engineer | IRCC/EXT461/2026 | 07.12.2026 | 22.12.2026",
+      "jdStatus": "missing",
+      "jdSource": null,
+      "jdFetchedAt": null,
+      "jdCharCount": 0,
+      "jdError": null,
+      "jdPdfPath": null,
+      "firstSeenAt": "2026-12-07T09:17:48.607Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
+      "score": null
+    },
+    {
+      "id": 2,
+      "externalId": "iitb:ircc/ext420/2026",
+      "title": "Chief Technical Officer",
+      "company": "IIT Bombay",
+      "location": "Mumbai",
+      "jobType": "Project Staff",
+      "ctc": null,
+      "stipend": null,
+      "eligibleBranches": [],
+      "eligibleDegrees": [],
+      "minCgpa": null,
+      "graduationYears": [],
+      "deadline": "22.12.2026",
+      "description": "Category: Project Staff\nReference code: IRCC/EXT420/2026\nApplications open: 07.12.2026\nLast date to apply: 22.12.2026",
+      "applyUrl": null,
+      "requiredSkills": [],
+      "preferredSkills": [],
+      "rawText": "Chief Technical Officer | IRCC/EXT420/2026 | 07.12.2026 | 22.12.2026",
+      "jdStatus": "missing",
+      "jdSource": null,
+      "jdFetchedAt": null,
+      "jdCharCount": 0,
+      "jdError": null,
+      "jdPdfPath": null,
+      "firstSeenAt": "2026-12-07T09:17:48.607Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     },
     {
@@ -375,7 +433,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-11-14T13:27:54.713Z",
-      "lastSeenAt": "2026-12-06T08:26:29.465Z",
+      "lastSeenAt": "2026-12-07T09:17:48.607Z",
       "score": null
     }
   ]
