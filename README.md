@@ -204,12 +204,16 @@ your browser and the profile is saved in `localStorage` under
 | `.github/workflows/refresh-data.yml` | Daily 01:00 UTC, manual | Node 24; scrapes the portal, exports `public/data/jobs.json`, validates it, and commits the snapshot. A successful refresh then triggers the deploy workflow. |
 | `.github/workflows/keepalive.yml` | Weekly Mon 03:17 UTC, manual | Safety net: commits `.github/keepalive.txt` only when it is older than 45 days, resetting GitHub's 60-day inactivity timer for scheduled workflows. Does not change the daily job refresh. |
 
-The refresh job uses GitHub-hosted runners and Chrome. It scrapes listing rows
-without re-downloading adverts; `snapshot:export` preserves existing advert text
-and extracted skills by `externalId` so job details stay usable. If the portal
-blocks hosted-runner IPs, pause `refresh-data.yml`; the site keeps serving the
-last committed snapshot until you run the scraper locally and commit the
-refreshed JSON. A local static build is also available with `npm run build:pages`.
+The refresh job uses GitHub-hosted runners and Chrome. It scrapes listing rows and
+captures each advert's job description, reusing the SQLite database cached between
+runs (`actions/cache`). Cached JDs are reused while fresh and re-downloaded once they
+are older than `SCRAPE_JD_REFRESH_HOURS` (default 168h), when a deadline changes, or
+when a capture previously failed — so portal edits are picked up weekly.
+`snapshot:export` also preserves existing advert text and extracted skills by
+`externalId` as a fallback. If the portal blocks hosted-runner IPs, pause
+`refresh-data.yml`; the site keeps serving the last committed snapshot until you run
+the scraper locally and commit the refreshed JSON. A local static build is also
+available with `npm run build:pages`.
 
 ## Documentation
 

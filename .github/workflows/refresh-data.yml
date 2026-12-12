@@ -33,12 +33,23 @@ jobs:
         with:
           chrome-version: stable
 
+      - name: Restore scrape database
+        uses: actions/cache@v4
+        with:
+          path: |
+            db/jobs.db
+            db/jobs.db-wal
+          key: jobs-db-${{ github.run_id }}
+          restore-keys: |
+            jobs-db-
+
       - name: Scrape the portal
-        run: npm run scrape:force -- --no-details
+        run: npm run scrape:force -- --details
         env:
           HEADLESS: "true"
           PW_CHANNEL: "chrome"
-          SCRAPE_DETAILS: "false"
+          SCRAPE_DETAILS: "true"
+          SCRAPE_JD_REFRESH_HOURS: "168"
           DATABASE_PATH: ${{ github.workspace }}/db/jobs.db
 
       - name: Export snapshot
