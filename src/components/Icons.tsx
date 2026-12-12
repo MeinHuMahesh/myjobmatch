@@ -156,14 +156,13 @@ export function AwardIcon({ className = "h-4 w-4" }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
       <path d="M12 2l1 5h5l-4 3 1 5-4-3-4 3 1-5H7l5-3z" />
-      <circle cx="12" cy="12" r="3" strokeWidth="1.2" opacity="0.5" />
     </svg>
   );
 }
@@ -218,10 +217,10 @@ export function SortIcon({ className = "h-4 w-4" }: { className?: string }) {
       aria-hidden="true"
     >
       <path d="M3 6h18" />
-      <path d="M3 12h12" />
-      <path d="M3 18h6" />
-      <path d="M19 12l-4 4-4-4" />
-      <path d="M5 12l4 4 4-4" />
+      <path d="M3 12h18" />
+      <path d="M3 18h18" />
+      <path d="M12 16l-4-4 4-4" />
+      <path d="M12 8l-4 4 4 4" />
     </svg>
   );
 }
