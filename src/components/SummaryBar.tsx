@@ -22,9 +22,9 @@ export function SummaryBar({
   ];
 
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 animate-slide-up">
       {facts.map((fact, index) => (
-        <span key={fact.label} className="flex items-baseline gap-1.5">
+        <span key={fact.label} className="flex items-baseline gap-1.5 animate-fade-in stagger-1" style={{ animationDelay: `${index * 0.05}s` }}>
           {index > 0 ? (
             <span aria-hidden="true" className="mr-1.5 text-slate-600">
               ·
@@ -35,7 +35,7 @@ export function SummaryBar({
         </span>
       ))}
       {matched !== total ? (
-        <span className="ml-auto text-xs text-slate-500">{matched} shown after filters</span>
+        <span className="ml-auto text-xs text-slate-500 animate-fade-in">{matched} shown after filters</span>
       ) : null}
     </div>
   );

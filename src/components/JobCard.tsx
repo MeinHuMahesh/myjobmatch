@@ -28,7 +28,7 @@ function Chip({ text, tone }: { text: string; tone: "good" | "bad" | "neutral" }
   );
 }
 
-export const JobCard = memo(function JobCard({ job }: { job: JobSummary }) {
+export const JobCard = memo(function JobCard({ job, className }: { job: JobSummary; className?: string }) {
   const score = job.score;
   const matched = score?.matchedSkills ?? [];
   const missing = score?.missingMustHave ?? [];
@@ -43,7 +43,7 @@ export const JobCard = memo(function JobCard({ job }: { job: JobSummary }) {
     <Link
       href={`/jobs/${job.id}`}
       prefetch={false}
-      className="job-card block rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-400/40 hover:bg-white/[0.05] hover:shadow-[0_18px_40px_-24px_rgba(255,107,74,0.55)] active:bg-white/[0.06] sm:p-5"
+      className={`job-card block rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition duration-300 hover:-translate-y-1 hover:border-indigo-400/40 hover:bg-white/[0.05] hover:shadow-[0_20px_40px_-24px_rgba(255,107,74,0.55)] active:bg-white/[0.06] sm:p-5 hover-lift ${className ?? ""}`}
     >
       <div className="flex items-start gap-3 sm:gap-4">
         <div className="min-w-0 flex-1">
@@ -74,7 +74,7 @@ export const JobCard = memo(function JobCard({ job }: { job: JobSummary }) {
               {meta.map((item) => (
                 <span
                   key={item}
-                  className={item.startsWith("Deadline") ? "text-indigo-300" : undefined}
+                  className={item.startsWith("Deadline") ? "text-indigo-300 font-medium" : undefined}
                 >
                   {item}
                 </span>
@@ -99,7 +99,7 @@ export const JobCard = memo(function JobCard({ job }: { job: JobSummary }) {
             </p>
           ) : null}
         </div>
-        <div className="shrink-0 pt-0.5">
+        <div className="shrink-0 pt-0.5 animate-scale-in">
           <ScoreGauge score={score?.total ?? 0} label="match" />
         </div>
       </div>

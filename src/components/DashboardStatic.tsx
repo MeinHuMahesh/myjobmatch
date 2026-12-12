@@ -203,7 +203,15 @@ export function DashboardStatic() {
       </div>
 
       {shownJobs.length === 0 ? (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center sm:p-12">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center sm:p-12 animate-fade-in">
+          <div className="mx-auto mb-4 w-32 h-32 text-indigo-500/30" aria-hidden="true">
+            <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="64" cy="64" r="58" stroke="currentColor" strokeWidth="2" strokeDasharray="8,12" className="animate-rotate-slow"/>
+              <path d="M64 20 L64 40 M64 88 L64 108 M20 64 L40 64 M88 64 L108 64" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.5"/>
+              <circle cx="64" cy="64" r="20" fill="currentColor" opacity="0.15"/>
+              <circle cx="64" cy="64" r="10" fill="currentColor" opacity="0.3"/>
+            </svg>
+          </div>
           <h2 className="font-display text-xl text-slate-100 sm:text-2xl">
             {result.totalJobs === 0
               ? "No postings in this snapshot"
@@ -236,15 +244,15 @@ export function DashboardStatic() {
           </div>
         </div>
       ) : (
-        <div className="space-y-3">
-          {shownJobs.map((job) => (
-            <JobCard key={job.id} job={job} />
+        <div className="space-y-3 animate-fade-in">
+          {shownJobs.map((job, idx) => (
+            <JobCard key={job.id} job={job} className={`animate-fade-in stagger-${Math.min(idx + 1, 6)}`} />
           ))}
         </div>
       )}
 
       {hasMore ? (
-        <div className="flex justify-center">
+        <div className="flex justify-center animate-fade-in">
           <button
             type="button"
             onClick={() => setVisible((count) => count + PAGE_SIZE)}
