@@ -3,6 +3,9 @@ name: Deploy Next.js site to GitHub Pages
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ["Refresh job snapshot"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +19,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -37,6 +41,9 @@ jobs:
       - name: Remove server-only API routes
         run: rm -rf src/app/api
 
+      - name: Stamp snapshot date
+        run: npm run snapshot:stamp
+
       - name: Build static site
         run: npm run build
         env:
@@ -51,6 +58,7 @@ jobs:
           path: ./out
 
   deploy:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     needs: build
     runs-on: ubuntu-latest
     environment:
