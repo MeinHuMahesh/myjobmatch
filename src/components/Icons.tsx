@@ -70,8 +70,10 @@ export function BriefcaseIcon({ className = "h-4 w-4" }: { className?: string })
       className={className}
       aria-hidden="true"
     >
-      <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
       <rect x="2" y="6" width="20" height="12" rx="2" />
+      <path d="M10 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      <line x1="6" y1="14" x2="18" y2="14" />
+      <line x1="12" y1="10" x2="12" y2="14" />
     </svg>
   );
 }
@@ -162,7 +164,7 @@ export function AwardIcon({ className = "h-4 w-4" }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <path d="M12 2l1.5 4.5h5l-4 3 1.5 4.5-4-3-4 3 1.5-4.5H7l5-3z" />
+      <path d="M12 2l1.8 5.2h5.5l-4.4 3.2 1.8 5.2-4.8-3.2-4.8 3.2 1.8-5.2-4.4-3.2L3.2 7.2l5.4-0.5z" />
     </svg>
   );
 }
