@@ -6,8 +6,6 @@ import { getSnapshotJob, snapshotJobs } from "@/lib/snapshot";
 
 const isPagesExport = process.env.PAGES_EXPORT === "1";
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return snapshotJobs.map((job) => ({ id: String(job.id) }));
 }

@@ -43,8 +43,24 @@ function normalizeKey(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
+const CONTROL_CHARS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g;
+const INVISIBLE_CHARS = /[\u00ad\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g;
+const BULLET_GLYPHS = "[•·▪▫◦●○‣⁃■□◆◇*]";
+
+function normalizeText(value: string): string {
+  return value
+    .normalize("NFKC")
+    .replace(CONTROL_CHARS, "")
+    .replace(INVISIBLE_CHARS, "")
+    .replace(/\u00a0/g, " ");
+}
+
 function cleanup(line: string): string {
-  return line.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+  return normalizeText(line)
+    .replace(/\s+/g, " ")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/([a-z])([,;])(?=[A-Z])/g, "$1$2 ")
+    .trim();
 }
 
 function isPageMarker(line: string): boolean {
@@ -73,7 +89,7 @@ function isHeading(line: string): boolean {
 
   if (KNOWN_HEADINGS.some((pattern) => pattern.test(body))) return true;
 
-  if (/^(?:[•·▪◦*]|--|[-–])(?:\s|$)/.test(trimmed)) return false;
+  if (new RegExp(`^(?:${BULLET_GLYPHS}|--|[-–])(?:\\s|$)`).test(trimmed)) return false;
   if (/^(?:\(?[a-zA-Z]\)|[a-zA-Z]\.|\(?[ivxIVX]+\)|\d+[.)])(?:\s|$)/.test(trimmed)) {
     return false;
   }
@@ -84,11 +100,11 @@ function isHeading(line: string): boolean {
 function parseBullet(
   line: string,
 ): { ordered: boolean; marker: string | null; text: string } | null {
-  const bullet = line.match(/^(?:[•·▪◦*]|--|[-–])\s+(.*)$/);
+  const bullet = line.match(new RegExp(`^(?:${BULLET_GLYPHS}|--|[-–])\\s+(.*)$`));
   if (bullet) return { ordered: false, marker: null, text: bullet[1].trim() };
 
   const enumerated = line.match(
-    /^(\(?[a-zA-Z]\)|[a-zA-Z]\.|\(?[ivxIVX]+\)|\d+[.)])\s*(.*)$/,
+    /^(\(?[a-zA-Z]\)|[a-zA-Z]\.|\(?[ivxIVX]+\)|\d+[.)])\s+(.*)$/,
   );
   if (enumerated) {
     return {
@@ -120,7 +136,7 @@ function shouldAppendToListItem(lastText: string, nextLine: string): boolean {
 }
 
 export function parseJobDescription(raw: string): ParsedJobDescription {
-  const source = raw.replace(/\r\n/g, "\n").replace(/\u00a0/g, " ");
+  const source = normalizeText(raw.replace(/\r\n/g, "\n"));
   const cleaned: string[] = [];
   let institution: string | null = null;
   let advertisementNo: string | null = null;
@@ -132,6 +148,7 @@ export function parseJobDescription(raw: string): ParsedJobDescription {
       cleaned.push("");
       continue;
     }
+    if (/^[.,;:!?\-–—_]+$/.test(line)) continue;
     if (isPageMarker(line)) continue;
     if (/^INDIAN INSTITUTE OF TECHNOLOGY BOMBAY$/i.test(line)) {
       institution = "Indian Institute of Technology Bombay";

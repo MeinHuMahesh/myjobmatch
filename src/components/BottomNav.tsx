@@ -66,11 +66,18 @@ export function BottomNav() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={false}
               aria-current={active ? "page" : undefined}
-              className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition ${
+              className={`relative flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition ${
                 active ? "text-indigo-300" : "text-slate-400 active:bg-white/5"
               }`}
             >
+              {active ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 h-0.5 w-8 rounded-full bg-indigo-500"
+                />
+              ) : null}
               {item.icon}
               <span>{item.label}</span>
             </Link>

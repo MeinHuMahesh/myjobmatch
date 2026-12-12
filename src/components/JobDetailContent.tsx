@@ -95,7 +95,7 @@ export function JobDetailContent({
                   href={job.applyUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="flex min-h-11 w-full items-center justify-center rounded-lg bg-indigo-500 px-4 py-2 text-center text-sm font-medium text-white transition hover:bg-indigo-400 active:bg-indigo-300 sm:w-auto"
+                  className="flex min-h-11 w-full items-center justify-center rounded-lg bg-indigo-500 px-4 py-2 text-center text-sm font-semibold text-[#170d09] transition hover:bg-indigo-400 active:bg-indigo-600 sm:w-auto"
                 >
                   Apply / view posting
                 </a>

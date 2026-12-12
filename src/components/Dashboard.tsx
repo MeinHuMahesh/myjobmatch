@@ -1,48 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   JobListResult,
   JobSummary,
   ScrapeProgressInfo,
   ScrapeStatusInfo,
 } from "@/lib/types";
+import { Hero } from "./Hero";
 import { JobCard } from "./JobCard";
+import { SummaryBar } from "./SummaryBar";
 
 const dateTimeFormatter = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
   timeStyle: "short",
 });
-
-function formatDateTime(value: string | null): string {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return dateTimeFormatter.format(date);
-}
-
-function StatCard({
-  label,
-  value,
-  hint,
-}: {
-  label: string;
-  value: string;
-  hint?: string;
-}) {
-  return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-4">
-      <p className="text-[11px] uppercase tracking-wide text-slate-500 sm:text-xs">{label}</p>
-      <p className="mt-1 text-xl font-semibold text-slate-100 sm:text-2xl">{value}</p>
-      {hint ? (
-        <p className="mt-0.5 line-clamp-2 text-[11px] text-slate-500 sm:text-xs">{hint}</p>
-      ) : null}
-    </div>
-  );
-}
-
-const MemoStatCard = memo(StatCard);
 
 interface DashboardProps {
   initialData: JobListResult;
@@ -258,30 +231,35 @@ export function Dashboard({ initialData, initialStatus }: DashboardProps) {
 
   return (
     <div className="space-y-5 sm:space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-        <div>
-          <h1 className="text-xl font-semibold text-white sm:text-2xl">Placement dashboard</h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Job postings from the IIT Bombay portal, scored against your resume.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
-          <Link
-            href="/resume"
-            prefetch={false}
-            className="flex items-center justify-center rounded-lg border border-white/15 px-3 py-2.5 text-sm text-slate-200 transition hover:bg-white/5 active:bg-white/10"
-          >
-            {hasResume ? "Edit resume" : "Upload resume"}
-          </Link>
+      <Hero hasResume={hasResume} />
+
+      <SummaryBar
+        total={totalJobs}
+        matched={matched}
+        eligible={eligibleCount}
+        topScore={topScore}
+        averageScore={averageScore}
+        updated={
+          status?.lastSuccessAt
+            ? dateTimeFormatter.format(new Date(status.lastSuccessAt)).split(",")[0]
+            : "—"
+        }
+      />
+
+      <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-slate-500">
+          Server build — fetch fresh postings and job descriptions on demand.
+        </p>
+        <div className="grid grid-cols-1 gap-2 sm:flex sm:items-center">
           <button
             type="button"
             onClick={() => handleFetch(false)}
             disabled={isRunning}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400 active:bg-indigo-300 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-[#170d09] transition hover:bg-indigo-400 active:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isRunning ? (
               <>
-                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#170d09]/30 border-t-[#170d09]" />
                 Fetching…
               </>
             ) : (
@@ -292,7 +270,7 @@ export function Dashboard({ initialData, initialStatus }: DashboardProps) {
             type="button"
             onClick={() => handleFetch(true)}
             disabled={isRunning}
-            className="col-span-2 inline-flex items-center justify-center rounded-lg border border-white/15 px-3 py-2.5 text-sm text-slate-200 transition hover:bg-white/5 active:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-1"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-white/15 px-3 py-2 text-sm text-slate-200 transition hover:bg-white/5 active:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
           >
             Refresh all JDs
           </button>
@@ -350,30 +328,10 @@ export function Dashboard({ initialData, initialStatus }: DashboardProps) {
         </div>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <MemoStatCard
-          label="Total jobs"
-          value={String(totalJobs)}
-          hint={`${matched} shown after filters`}
-        />
-        <MemoStatCard
-          label="Eligible for you"
-          value={String(eligibleCount)}
-          hint={totalJobs > 0 ? `${Math.round((eligibleCount / totalJobs) * 100)}% of listings` : "—"}
-        />
-        <MemoStatCard
-          label="Top match"
-          value={topScore === null ? "—" : String(topScore)}
-          hint={averageScore === null ? "No scores yet" : `Avg ${averageScore} across shown`}
-        />
-        <MemoStatCard
-          label="Last fetch"
-          value={formatDateTime(status?.lastSuccessAt ?? null)}
-          hint={status ? `Next: ${formatDateTime(status.nextRunAt)}` : "Scheduler: 06:00 daily"}
-        />
-      </div>
-
-      <div className="space-y-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+      <div
+        id="openings"
+        className="scroll-mt-24 space-y-3 rounded-xl border border-white/10 bg-white/[0.03] p-3"
+      >
         <div className="flex items-center gap-2">
           <input
             value={query}
@@ -453,20 +411,23 @@ export function Dashboard({ initialData, initialStatus }: DashboardProps) {
       ) : null}
 
       {jobs.length === 0 ? (
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-8 text-center sm:p-12">
-          <p className="text-slate-300">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center sm:p-12">
+          <h2 className="font-display text-xl text-slate-100 sm:text-2xl">
+            {idle ? "No postings fetched yet" : loading ? "Searching…" : "No roles match these filters"}
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-400">
             {idle
-              ? "No jobs yet. Click “Fetch jobs now” to pull the latest postings."
+              ? "Pull the latest listings from the portal, then add your resume to rank them."
               : loading
-                ? "Searching…"
-                : "No jobs match your filters."}
+                ? "Scoring the current listings against your resume."
+                : "Try a lower minimum score or a different chance level to widen the search."}
           </p>
           {idle ? (
             <button
               type="button"
               onClick={() => handleFetch(false)}
               disabled={isRunning}
-              className="mt-4 w-full rounded-lg bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400 active:bg-indigo-300 disabled:opacity-60 sm:w-auto"
+              className="mt-5 inline-flex min-h-10 w-full items-center justify-center rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-[#170d09] transition hover:bg-indigo-400 active:bg-indigo-600 disabled:opacity-60 sm:w-auto"
             >
               Fetch jobs now
             </button>
@@ -486,7 +447,7 @@ export function Dashboard({ initialData, initialStatus }: DashboardProps) {
             type="button"
             onClick={() => void loadMore()}
             disabled={loadingMore}
-            className="rounded-lg border border-white/15 px-4 py-2.5 text-sm text-slate-200 transition hover:bg-white/5 active:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-indigo-400/30 px-4 py-2 text-sm font-medium text-indigo-300 transition hover:border-indigo-400/60 hover:bg-indigo-500/10 active:bg-indigo-500/15 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loadingMore ? "Loading…" : "Load more jobs"}
           </button>

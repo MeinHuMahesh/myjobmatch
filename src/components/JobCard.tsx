@@ -43,7 +43,7 @@ export const JobCard = memo(function JobCard({ job }: { job: JobSummary }) {
     <Link
       href={`/jobs/${job.id}`}
       prefetch={false}
-      className="job-card block rounded-xl border border-white/10 bg-white/[0.03] p-3 transition hover:border-indigo-400/40 hover:bg-white/[0.05] active:bg-white/[0.06] sm:p-4"
+      className="job-card block rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-400/40 hover:bg-white/[0.05] hover:shadow-[0_18px_40px_-24px_rgba(255,107,74,0.55)] active:bg-white/[0.06] sm:p-5"
     >
       <div className="flex items-start gap-3 sm:gap-4">
         <div className="min-w-0 flex-1">
@@ -64,21 +64,26 @@ export const JobCard = memo(function JobCard({ job }: { job: JobSummary }) {
               </span>
             ) : null}
           </div>
-          <p className="mt-0.5 truncate text-sm text-slate-400">
+          <p className="mt-1 truncate text-sm text-slate-400">
             {job.company}
             {job.location ? ` · ${job.location}` : ""}
           </p>
 
           {meta.length > 0 ? (
-            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-400">
+            <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-400">
               {meta.map((item) => (
-                <span key={item}>{item}</span>
+                <span
+                  key={item}
+                  className={item.startsWith("Deadline") ? "text-indigo-300" : undefined}
+                >
+                  {item}
+                </span>
               ))}
             </div>
           ) : null}
 
           {matched.length > 0 || missing.length > 0 ? (
-            <div className="mt-2 flex flex-wrap gap-1.5">
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
               {matched.slice(0, 4).map((skill) => (
                 <Chip key={`m-${skill}`} text={skill} tone="good" />
               ))}
@@ -89,10 +94,12 @@ export const JobCard = memo(function JobCard({ job }: { job: JobSummary }) {
           ) : null}
 
           {score?.summary ? (
-            <p className="mt-2 line-clamp-2 text-xs text-slate-500">{score.summary}</p>
+            <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
+              {score.summary}
+            </p>
           ) : null}
         </div>
-        <div className="shrink-0">
+        <div className="shrink-0 pt-0.5">
           <ScoreGauge score={score?.total ?? 0} label="match" />
         </div>
       </div>

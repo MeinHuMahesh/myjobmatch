@@ -1,0 +1,42 @@
+export function SummaryBar({
+  total,
+  matched,
+  eligible,
+  topScore,
+  averageScore,
+  updated,
+}: {
+  total: number;
+  matched: number;
+  eligible: number;
+  topScore: number | null;
+  averageScore: number | null;
+  updated: string;
+}) {
+  const facts = [
+    { label: "openings", value: String(total) },
+    { label: "eligible for you", value: String(eligible) },
+    { label: "top match", value: topScore === null ? "—" : String(topScore) },
+    { label: "average", value: averageScore === null ? "—" : String(averageScore) },
+    { label: "updated", value: updated },
+  ];
+
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
+      {facts.map((fact, index) => (
+        <span key={fact.label} className="flex items-baseline gap-1.5">
+          {index > 0 ? (
+            <span aria-hidden="true" className="mr-1.5 text-slate-600">
+              ·
+            </span>
+          ) : null}
+          <span className="tabular-nums text-sm font-semibold text-slate-100">{fact.value}</span>
+          <span className="text-xs text-slate-500">{fact.label}</span>
+        </span>
+      ))}
+      {matched !== total ? (
+        <span className="ml-auto text-xs text-slate-500">{matched} shown after filters</span>
+      ) : null}
+    </div>
+  );
+}

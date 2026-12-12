@@ -1,7 +1,55 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+
+  /* Warm paper neutrals replace the stock cool slate scale. */
+  --color-slate-50: #fbf7ef;
+  --color-slate-100: #f4ede1;
+  --color-slate-200: #e6dccd;
+  --color-slate-300: #d0c6b6;
+  --color-slate-400: #a79d8e;
+  --color-slate-500: #8a8072;
+  --color-slate-600: #645c51;
+  --color-slate-700: #443d35;
+  --color-slate-800: #2a251f;
+  --color-slate-900: #1a1612;
+  --color-slate-950: #0f0c09;
+
+  /* Ember accent replaces indigo across every control and link. */
+  --color-indigo-200: #ffd9cf;
+  --color-indigo-300: #ffb59f;
+  --color-indigo-400: #ff8a6b;
+  --color-indigo-500: #ff6b4a;
+  --color-indigo-600: #e4542f;
+  --color-indigo-700: #c24322;
+
+  /* Moss green for eligible, amber for medium, rose for low. */
+  --color-emerald-200: #ddf3cf;
+  --color-emerald-300: #c2e6a2;
+  --color-emerald-400: #aede81;
+  --color-emerald-500: #9bd97a;
+  --color-emerald-600: #7fbe5f;
+  --color-amber-200: #fbe3bd;
+  --color-amber-300: #f8cf8f;
+  --color-amber-400: #f5c070;
+  --color-amber-500: #f2b45a;
+  --color-amber-600: #d99a42;
+  --color-rose-200: #fbd0d0;
+  --color-rose-300: #f6a8a8;
+  --color-rose-400: #f48a8a;
+  --color-rose-500: #f07070;
+  --color-rose-600: #d85a5a;
+}
+
 :root {
   color-scheme: dark;
+  --ink: #070b14;
+  --ink-2: #0b1120;
+  --ember: #ff6b4a;
+  --paper: #f4ede1;
+  --line: rgba(255, 255, 255, 0.1);
 }
 
 html {
@@ -16,17 +64,56 @@ body {
 
 body {
   min-height: 100dvh;
-  background:
-    radial-gradient(1200px 600px at 15% -10%, rgba(79, 70, 229, 0.18), transparent 60%),
-    radial-gradient(900px 500px at 90% 0%, rgba(16, 185, 129, 0.12), transparent 55%),
-    #070b14;
-  color: #e2e8f0;
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(1100px 620px at 12% -12%, rgba(255, 107, 74, 0.16), transparent 62%),
+    radial-gradient(900px 520px at 92% 2%, rgba(155, 217, 122, 0.07), transparent 58%),
+    radial-gradient(rgba(244, 237, 225, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px;
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-attachment: fixed, fixed, scroll;
+  color: var(--color-slate-200);
   -webkit-tap-highlight-color: transparent;
 }
 
 :where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid rgba(129, 140, 248, 0.8);
+  outline: 2px solid rgba(255, 138, 107, 0.85);
   outline-offset: 2px;
+}
+
+.hero-title {
+  text-wrap: balance;
+  letter-spacing: -0.03em;
+  font-optical-sizing: auto;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes meter-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.meter-fill {
+  transform-origin: left center;
+  animation: meter-fill 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (max-width: 639px) {
@@ -49,12 +136,13 @@ body {
 }
 
 ::selection {
-  background: rgba(99, 102, 241, 0.35);
+  background: rgba(255, 107, 74, 0.35);
+  color: var(--color-slate-50);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  scrollbar-color: rgba(244, 237, 225, 0.22) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -63,7 +151,7 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(244, 237, 225, 0.22);
   border-radius: 9999px;
 }
 
@@ -75,6 +163,5 @@ body {
  */
 .job-card {
   content-visibility: auto;
-  contain-intrinsic-size: auto 176px;
+  contain-intrinsic-size: auto 196px;
 }
-

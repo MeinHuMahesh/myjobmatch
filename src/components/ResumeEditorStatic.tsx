@@ -180,7 +180,7 @@ export function ResumeEditorStatic() {
         <h2 className="text-sm font-semibold text-slate-200">Upload / replace resume</h2>
         <p className="mt-1 text-xs text-slate-500">PDF, DOCX, TXT, or MD up to 8 MB. Stored only in this browser.</p>
         <div className="mt-3">
-          <div className="relative inline-flex min-h-11 w-full items-center justify-center overflow-hidden rounded-lg bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400 active:bg-indigo-600 sm:w-auto">
+          <div className="relative inline-flex min-h-11 w-full items-center justify-center overflow-hidden rounded-lg bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-[#170d09] transition hover:bg-indigo-400 active:bg-indigo-600 sm:w-auto">
             <input
               ref={fileInputRef}
               type="file"
@@ -287,7 +287,7 @@ export function ResumeEditorStatic() {
             <button
               type="button"
               onClick={save}
-              className="min-h-11 w-full rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-400 active:bg-indigo-300 sm:w-auto"
+              className="min-h-11 w-full rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-[#170d09] transition hover:bg-indigo-400 active:bg-indigo-300 sm:w-auto"
             >
               Save & recompute scores
             </button>
