@@ -172,7 +172,7 @@ export function DashboardStatic() {
         >
           <label className="flex items-center justify-between gap-3 text-sm text-slate-300 sm:justify-start">
             <span className="flex items-center gap-1.5 shrink-0 text-slate-300">
-              <SlidersIcon className="h-4 w-4 text-indigo-400" />
+              <SlidersIcon className="h-4 w-4 text-slate-400" />
               Min score
             </span>
             <input
@@ -220,7 +220,7 @@ export function DashboardStatic() {
                 <option value="Medium">Medium</option>
                 <option value="Low">Low</option>
               </select>
-              <AwardIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-indigo-400" aria-hidden="true" />
+              <AwardIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" aria-hidden="true" />
               <ChevronDownIcon className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" aria-hidden="true" />
             </div>
             <div className="relative">
@@ -238,7 +238,7 @@ export function DashboardStatic() {
                 <option value="recent">Sort: Recently seen</option>
                 <option value="company">Sort: Company</option>
               </select>
-              <SortIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-indigo-400" aria-hidden="true" />
+              <SortIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" aria-hidden="true" />
               <ChevronDownIcon className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" aria-hidden="true" />
             </div>
           </div>

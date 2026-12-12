@@ -156,13 +156,13 @@ export function AwardIcon({ className = "h-4 w-4" }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      <path d="M12 2l1 5h5l-4 3 1 5-4-3-4 3 1-5H7l5-3z" />
+      <path d="M12 2l1.5 4.5h5l-4 3 1.5 4.5-4-3-4 3 1.5-4.5H7l5-3z" />
     </svg>
   );
 }
@@ -179,9 +179,7 @@ export function TrendingUpIcon({ className = "h-4 w-4" }: { className?: string }
       className={className}
       aria-hidden="true"
     >
-      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-      <line x1="17" y1="6" x2="17" y2="18" />
-      <line x1="7" y1="6" x2="7" y2="18" />
+      <path d="M18 18L6 6M18 18H6v-12" />
     </svg>
   );
 }
