@@ -2,6 +2,12 @@ import Link from "next/link";
 import { memo } from "react";
 import type { JobSummary } from "@/lib/types";
 import { ScoreGauge } from "./ScoreGauge";
+import {
+  BriefcaseIcon,
+  MapPinIcon,
+  CalendarIcon,
+  DollarSignIcon,
+} from "./Icons";
 
 export function chanceClasses(chance?: string): string {
   switch (chance) {
@@ -74,8 +80,17 @@ export const JobCard = memo(function JobCard({ job, className }: { job: JobSumma
               {meta.map((item) => (
                 <span
                   key={item}
-                  className={item.startsWith("Deadline") ? "text-indigo-300 font-medium" : undefined}
+                  className={`flex items-center gap-1 ${item.startsWith("Deadline") ? "text-indigo-300 font-medium" : ""}`}
                 >
+                  {item.startsWith("CTC:") || item.startsWith("Stipend:") ? (
+                    <DollarSignIcon className="h-3 w-3 text-amber-400" />
+                  ) : item.startsWith("Deadline:") ? (
+                    <CalendarIcon className="h-3 w-3 text-indigo-300" />
+                  ) : item.includes("Contract") || item.includes("Full-time") || item.includes("Part-time") ? (
+                    <BriefcaseIcon className="h-3 w-3 text-slate-500" />
+                  ) : (
+                    <MapPinIcon className="h-3 w-3 text-slate-500" />
+                  )}
                   {item}
                 </span>
               ))}

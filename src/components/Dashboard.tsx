@@ -11,6 +11,16 @@ import type {
 import { Hero } from "./Hero";
 import { JobCard } from "./JobCard";
 import { SummaryBar } from "./SummaryBar";
+import {
+  SearchIcon,
+  FilterIcon,
+  SlidersIcon,
+  XIcon,
+  ChevronDownIcon,
+  CheckCircleIcon,
+  RefreshCwIcon,
+  AwardIcon,
+} from "./Icons";
 
 const dateTimeFormatter = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
@@ -333,20 +343,39 @@ export function Dashboard({ initialData, initialStatus }: DashboardProps) {
         className="scroll-mt-24 space-y-3 rounded-xl border border-white/10 bg-white/[0.03] p-3"
       >
         <div className="flex items-center gap-2">
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search role, skill…"
-            aria-label="Search jobs"
-            className="min-w-0 flex-1 rounded-lg border border-white/10 bg-[#0b1120] px-3 py-2.5 text-slate-200 placeholder:text-slate-500 focus:border-indigo-400/60 focus:outline-none sm:text-sm"
-          />
+          <div className="relative flex-1">
+            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500" aria-hidden="true" />
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search role, skill, company…"
+              aria-label="Search jobs"
+              className="min-w-0 w-full rounded-lg border border-white/10 bg-[#0b1120] pl-10 pr-3 py-2.5 text-slate-200 placeholder:text-slate-500 focus:border-indigo-400/60 focus:outline-none sm:text-sm"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => { setQuery(""); }}
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-300 transition"
+                aria-label="Clear search"
+              >
+                <XIcon className="h-5 w-5" />
+              </button>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => setShowFilters((value) => !value)}
             aria-expanded={showFilters}
-            className="shrink-0 rounded-lg border border-white/15 px-3 py-2.5 text-sm text-slate-200 transition hover:bg-white/5 active:bg-white/10 sm:hidden"
+            className="shrink-0 flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2.5 text-sm text-slate-200 transition hover:bg-white/5 active:bg-white/10 sm:hidden"
           >
-            Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+            <FilterIcon className="h-4 w-4" />
+            <span>Filters</span>
+            {activeFilterCount > 0 && (
+              <span className="flex min-w-[1.25rem] items-center justify-center rounded-full bg-indigo-500 px-1.5 py-0.5 text-[10px] font-semibold text-[#170d09]">
+                {activeFilterCount}
+              </span>
+            )}
           </button>
         </div>
 
@@ -356,7 +385,10 @@ export function Dashboard({ initialData, initialStatus }: DashboardProps) {
           } grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center`}
         >
           <label className="flex items-center justify-between gap-3 text-sm text-slate-300 sm:justify-start">
-            <span className="shrink-0">Min score</span>
+            <span className="flex items-center gap-1.5 shrink-0 text-slate-300">
+              <SlidersIcon className="h-4 w-4 text-indigo-400" />
+              Min score
+            </span>
             <input
               type="range"
               min={0}
@@ -375,33 +407,59 @@ export function Dashboard({ initialData, initialStatus }: DashboardProps) {
               onChange={(event) => setEligibleOnly(event.target.checked)}
               className="h-4 w-4 accent-indigo-500"
             />
-            Eligible only
+            <span className="flex items-center gap-1.5 text-slate-300">
+              <CheckCircleIcon className="h-4 w-4 text-emerald-400" />
+              Eligible only
+            </span>
           </label>
           <div className="grid grid-cols-2 gap-2 sm:contents">
-            <select
-              value={chance}
-              onChange={(event) => setChance(event.target.value)}
-              aria-label="Chance filter"
-              className="w-full rounded-lg border border-white/10 bg-[#0b1120] px-3 py-2.5 text-slate-200 focus:border-indigo-400/60 focus:outline-none sm:w-auto sm:py-2 sm:text-sm"
-            >
-              <option value="">Any chance</option>
-              <option value="High">High</option>
-              <option value="Medium">Medium</option>
-              <option value="Low">Low</option>
-            </select>
-            <select
-              value={sort}
-              onChange={(event) => setSort(event.target.value)}
-              aria-label="Sort jobs"
-              className="w-full rounded-lg border border-white/10 bg-[#0b1120] px-3 py-2.5 text-slate-200 focus:border-indigo-400/60 focus:outline-none sm:w-auto sm:py-2 sm:text-sm"
-            >
-              <option value="score">Sort: Match score</option>
-              <option value="deadline">Sort: Deadline</option>
-              <option value="recent">Sort: Recently seen</option>
-              <option value="company">Sort: Company</option>
-            </select>
+            <div className="relative">
+              <select
+                value={chance}
+                onChange={(event) => setChance(event.target.value)}
+                aria-label="Chance filter"
+                className="w-full appearance-none rounded-lg border border-white/10 bg-[#0b1120] pl-10 pr-8 py-2.5 text-slate-200 focus:border-indigo-400/60 focus:outline-none sm:w-auto sm:py-2 sm:text-sm"
+              >
+                <option value="">Any chance</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <AwardIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-indigo-400" aria-hidden="true" />
+              <ChevronDownIcon className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" aria-hidden="true" />
+            </div>
+            <div className="relative">
+              <select
+                value={sort}
+                onChange={(event) => setSort(event.target.value)}
+                aria-label="Sort jobs"
+                className="w-full appearance-none rounded-lg border border-white/10 bg-[#0b1120] pl-10 pr-8 py-2.5 text-slate-200 focus:border-indigo-400/60 focus:outline-none sm:w-auto sm:py-2 sm:text-sm"
+              >
+                <option value="score">Sort: Match score</option>
+                <option value="deadline">Sort: Deadline</option>
+                <option value="recent">Sort: Recently seen</option>
+                <option value="company">Sort: Company</option>
+              </select>
+              <RefreshCwIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-indigo-400" aria-hidden="true" />
+              <ChevronDownIcon className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" aria-hidden="true" />
+            </div>
           </div>
-        </div>
+          {activeFilterCount > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setMinScore(0);
+                setEligibleOnly(false);
+                setChance("");
+                setSort("score");
+              }}
+              className="flex items-center gap-1.5 px-3 py-2 text-sm text-slate-400 hover:text-indigo-300 transition"
+            >
+              <XIcon className="h-4 w-4" />
+              Clear all filters
+            </button>
+          )}
       </div>
 
       {loading ? (
@@ -461,6 +519,7 @@ export function Dashboard({ initialData, initialStatus }: DashboardProps) {
           </button>
         </div>
       ) : null}
+      </div>
     </div>
   );
 }
