@@ -18,7 +18,7 @@ import {
   XIcon,
   ChevronDownIcon,
   CheckCircleIcon,
-  RefreshCwIcon,
+  SortIcon,
   AwardIcon,
 } from "./Icons";
 
@@ -440,7 +440,7 @@ export function Dashboard({ initialData, initialStatus }: DashboardProps) {
                 <option value="recent">Sort: Recently seen</option>
                 <option value="company">Sort: Company</option>
               </select>
-              <RefreshCwIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-indigo-400" aria-hidden="true" />
+              <SortIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-indigo-400" aria-hidden="true" />
               <ChevronDownIcon className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" aria-hidden="true" />
             </div>
           </div>

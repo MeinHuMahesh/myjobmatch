@@ -205,6 +205,27 @@ export function RefreshCwIcon({ className = "h-4 w-4" }: { className?: string })
   );
 }
 
+export function SortIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M3 6h18" />
+      <path d="M3 12h12" />
+      <path d="M3 18h6" />
+      <path d="M19 12l-4 4-4-4" />
+      <path d="M5 12l4 4 4-4" />
+    </svg>
+  );
+}
+
 export function XIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg
