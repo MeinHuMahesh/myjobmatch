@@ -1,6 +1,39 @@
 {
-  "generatedAt": "2026-12-13T14:02:08.885Z",
+  "generatedAt": "2026-12-14T15:06:25.726Z",
   "jobs": [
+    {
+      "id": 66,
+      "externalId": "iitb:ircc/ext472/2026",
+      "title": "Assistant Project Manager",
+      "company": "IIT Bombay",
+      "location": "Mumbai",
+      "jobType": "Project Staff",
+      "ctc": null,
+      "stipend": null,
+      "eligibleBranches": [],
+      "eligibleDegrees": [
+        "B.Tech"
+      ],
+      "minCgpa": null,
+      "graduationYears": [],
+      "deadline": "28.12.2026",
+      "description": "INDIAN INSTITUTE OF TECHNOLOGY BOMBAY\nPOWAI, MUMBAI 400076.\nAdvertisement No.: IRCC/EXT472/2026\nJob Title\nAssistant Project Manager\nJob Reference Number\n50990596\nApplication End Date\n28.12.2026\nType of Employment\nProj. Staff Contract\nNo. of Position(s)\n1\nIITB Project Recruitment:\nProject title: PUSHPAK - National Mission on Drone Technology - Towards Drone Excellence\nAbout the project: The Government-funded project focuses on the development and demonstration of\ndrone and allied technologies. The project involves collaboration between research teams, technical\nexperts, administrative staff, and external stakeholders. The Operations Manager will support the\nsmooth execution of day-to-day operational activities, assist in laboratory management,\nadministrative coordination, resource planning, and ensure efficient functioning of project\ninfrastructure and facilities. The Operations Manager will play a critical role in ensuring smooth\nexecution of day-to-day operations, administrative coordination, resource planning, and efficient\nfunctioning of project infrastructure and activities.\nEssential Qualifications & Experience:\nBTech / BE with 2 years relevant experience\nCandidate should have:\n• Strong experience in project administration, operations management, and coordination of\ngovernment funded projects.\n• Experience in the implementation and coordination of large-scale drone initiatives, particularly in\nareas such as drone ecosystem development, UAV deployment, autonomous drone operations, and\nsocietal applications.\n• Exposure to drone technology development, testing, field demonstrations, pilot projects and\ndeployment of UAV-based solutions across various application domains.\n• Experience in coordinating multidisciplinary teams working on drone technology, research,\ndevelopment and industry collaboration will be an added advantage.\n• Experience in project outreach, industry engagement, and funding coordination.\n• Experience in drafting, negotiating, and finalizing MoUs, NDAs, SLAs, and legal contracts.\n• Experience in stakeholder management involving government bodies, academic institutions,\nvendors, industry partners and technology developers.\n• Experience in managing project documentation and reporting.\n• Excellent communication, interpersonal, coordination, and presentation skills.\n• Experience in organizing, and coordinating workshops, training programmes, technical\ndemonstrations, and project review meetings.\n• Experience in using Google and Microsoft Office Suite (Excel, Word, PowerPoint).\nJob Profile:\nThe Operations Manager will be responsible for overseeing the day-to-day operational activities\nensuring the smooth execution of drone-related projects and activities. The role will involve\ncoordinating project operations, managing technical facilities and testing infrastructure, overseeing\nadministrative functions, planning and allocation of resources, coordinating field trials and\ndemonstrations, and ensuring the efficient functioning of drone infrastructure and facilities to achieve\nproject objectives and deliverables.\n● Take full end-to-end ownership of project execution, with the commitment to independently manage\ninitiatives from concept through to completion, ensuring accountability beyond coordination activities.\n● Oversee day-to-day project operations and administrative activities to ensure the timely\nachievement of project objectives and deliverables.\n● Coordinate closely with technical teams, researchers, internal departments, and external\nstakeholders for seamless execution.\n● Serve as the main point of contact connecting faculty, funding agencies, and external partners.\n● Direct project planning, scheduling, and milestone tracking to ensure deadlines are consistently\nmet.\n● Spot process improvements and cost-saving opportunities across all project activities.\n● Monitor and proactively mitigate operational risks that could impact project outcomes.\n● Handle procurement, vendor coordination, and facility management while maintaining full\ncompliance and audit readiness.\n● Organize meetings, workshops, training programs, and outreach activities, along with managing\nsupporting documentation and general coordination.\n● Carry out any other tasks assigned in line with project requirements.\nPay Details:\nLevel PR-O1: Salary range (56100 - 177500) per month + other allowances as applicable.\nGeneral information:\nHow to apply:\n• Applicants possessing the requisite qualification(s) and relevant experience may apply online at\nhttps://rnd.iitb.ac.in/jobs link.\n• The soft copy of the application/resume sent over e-mail to any Institute Officials will not be\nconsidered for the selection process.\nTerms and Conditions for applying:\n• Before applying the applicants should ensure at their end that they possess the essential\nqualification(s) and experience laid down for the post. The qualifying degree(s) must be from a\nrecognized University /Institute.\n• Details furnished in the online application will be treated as final and no subsequent changes\nshall be entertained.\n• Incomplete applications shall be summarily rejected.\nGeneral Information: -\n• The position is temporary for a period of 1 year and tenable only for the duration of the project.\n• The appointment is for time bound project and the candidate is required to work mainly for the\nsuccessful completion of the project.\n• The selection committee may offer lower or higher designation and lower or higher salary\ndepending upon the experience and performance of the candidate in the interview.\n• Candidates called for interview will be required to attend at his/ her own expenses.\n• IRCC/PI reserves the right on the entire recruitment process. The decision of IRCC/PI shall be\nfinal and binding.\n• No correspondence / personal inquiries shall be entertained from applicants regarding conduct\nand result of test/interview and reasons thereof, for not being called.\n• For any queries/clarification please contact: recruit@ircc.iitb.ac.in",
+      "applyUrl": "https://ep.iitb.ac.in/sap/bc/webdynpro/sap/hrrcf_a_posting_apply?PARAM=cG9zdF9pbnN0X2d1aWQ9Q0Q4QTdDRUFERjI0MUZFMUJDQzIyQkMwMzg1MjE0MjMmY2FuZF90eXBlPUVYVA%3d%3d&sap-theme=sap_corbu&sap-client=300&sap-language=EN#",
+      "requiredSkills": [
+        "Excel"
+      ],
+      "preferredSkills": [],
+      "rawText": "Assistant Project Manager | IRCC/EXT472/2026 | 14.12.2026 | 28.12.2026",
+      "jdStatus": "ok",
+      "jdSource": "native",
+      "jdFetchedAt": "2026-12-14T15:06:24.477Z",
+      "jdCharCount": 5981,
+      "jdError": null,
+      "jdPdfPath": null,
+      "firstSeenAt": "2026-12-14T15:06:25.404Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
+      "score": null
+    },
     {
       "id": 22,
       "externalId": "iitb:ircc/ext432/2026",
@@ -51,7 +84,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-08T11:33:07.757Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -82,7 +115,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-11-30T09:20:02.093Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -114,7 +147,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-11-30T09:20:02.093Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -145,7 +178,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-11-30T09:20:02.093Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -176,7 +209,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-04T01:39:42.603Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -214,7 +247,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-05T08:40:41.999Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -253,7 +286,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-05T08:40:41.999Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -291,7 +324,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-05T08:40:41.999Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -326,7 +359,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-07T09:17:48.607Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -364,7 +397,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-07T09:17:48.607Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -402,7 +435,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-08T11:33:07.757Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -443,7 +476,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-08T11:33:07.757Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -476,7 +509,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-08T11:33:07.757Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -510,7 +543,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-08T11:33:07.757Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -543,7 +576,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-08T11:33:07.757Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -579,7 +612,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-08T11:33:07.757Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -608,7 +641,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-10T14:58:55.698Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -644,7 +677,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-10T14:58:55.698Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -692,7 +725,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-10T14:58:55.698Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -727,7 +760,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-11T16:00:29.577Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
@@ -766,7 +799,7 @@
       "jdError": null,
       "jdPdfPath": null,
       "firstSeenAt": "2026-12-11T16:00:29.577Z",
-      "lastSeenAt": "2026-12-13T14:02:08.640Z",
+      "lastSeenAt": "2026-12-14T15:06:25.404Z",
       "score": null
     },
     {
